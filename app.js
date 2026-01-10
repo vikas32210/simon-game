@@ -4,11 +4,19 @@ let btns=["yellow","red","purple","green"];
 let started = false;
 let level=0;
 let h2=document.querySelector("h2");
-document.addEventListener("keypress",function(){
-    console.log("game started");
-    started= true;
-    levelup();
-});
+function startGame(){
+    if(!started){                  // prevent restart
+        console.log("game started");
+        started= true;
+        levelup();
+    }
+}
+
+// 🔹 MODIFIED: keyboard start
+document.addEventListener("keypress", startGame);
+
+// 🔹 ADDED: mobile tap start
+document.addEventListener("click", startGame);
 function btnFlash(btn){
     btn.classList.add("flash");
     setTimeout(function(){
@@ -25,7 +33,7 @@ function levelup(){
     userSeq=[];
     level++;
     h2.innerText=`Level ${level}`;
-    let randidx = Math.floor(Math.random()*3);
+    let randidx = Math.floor(Math.random()*4);
     let randcolor=btns[randidx];
     let randbtn=document.querySelector(`.${randcolor}`);
     gameSeq.push(randcolor);
