@@ -4,6 +4,14 @@ let btns=["yellow","red","purple","green"];
 let started = false;
 let level=0;
 let h2=document.querySelector("h2");
+function isMobile(){
+    return /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+}
+
+// 🔹 ADDED: change initial message on mobile
+if(isMobile()){
+    h2.innerText = "Tap anywhere to start the game";
+}
 function startGame(){
     if(!started){                  // prevent restart
         console.log("game started");
@@ -47,7 +55,8 @@ function levelup(){
        
        }
     else {
-        h2.innerHTML=`Game over!  Your score was <b>${level}</b><br> press any key to start`;
+        // h2.innerHTML=`Game over!  Your score was <b>${level}</b><br> press any key to start`;
+          h2.innerHTML = `Game over! Your score was <b>${level}</b><br>${isMobile() ? "Tap anywhere to restart" : "Press any key to restart"}`;
         document.querySelector("body").style.backgroundColor="red";
         setTimeout(function(){
             document.querySelector("body").style.backgroundColor="white";
