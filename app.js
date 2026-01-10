@@ -54,16 +54,17 @@ function levelup(){
       }
        
        }
-    else {
-        let finalScore = level;
-        // h2.innerHTML=`Game over!  Your score was <b>${level}</b><br> press any key to start`;
-          h2.innerHTML = `Game over! Your score was <b>${finalScore}</b><br>${isMobile() ? "Tap anywhere to restart" : "Press any key to restart"}`;
-        document.querySelector("body").style.backgroundColor="red";
-        setTimeout(function(){
-            document.querySelector("body").style.backgroundColor="white";
-        },150);
-        reset();
-    }
+   else {
+    let finalScore = level; // 🔹 ADDED
+
+    h2.innerHTML = `Game over! Your score was <b>${finalScore}</b><br>${isMobile() ? "Tap anywhere to restart" : "Press any key to restart"}`;
+    document.querySelector("body").style.backgroundColor="red";
+    setTimeout(function(){
+        document.querySelector("body").style.backgroundColor="white";
+    },150);
+    reset();
+}
+
    
 }
  
