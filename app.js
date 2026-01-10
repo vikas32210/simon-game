@@ -69,8 +69,8 @@ function levelup(){
 }
  
 
-function btnpress(e){
-    e.stopPropagation();
+function btnpress(){
+    // e.stopPropagation();
     console.log(this);
     let btn=this;
     userFlash(btn)
