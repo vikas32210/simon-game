@@ -108,9 +108,16 @@ if(isMobile()){
 }
 
 function startGame(){
-    if(!started && !gameOver){    // 🔹 MODIFIED
+    if(gameOver){                 // 🔹 ADDED: allow restart
+        reset();
+        started = true;
+        levelup();
+        return;
+    }
+
+    if(!started){
         console.log("game started");
-        started= true;
+        started = true;
         levelup();
     }
 }
