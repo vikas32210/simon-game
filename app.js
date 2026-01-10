@@ -4,27 +4,11 @@ let btns=["yellow","red","purple","green"];
 let started = false;
 let level=0;
 let h2=document.querySelector("h2");
-function isMobile(){
-    return /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
-}
-
-// 🔹 ADDED: change initial message on mobile
-if(isMobile()){
-    h2.innerText = "Tap anywhere to start the game";
-}
-function startGame(){
-    if(!started){                  // prevent restart
-        console.log("game started");
-        started= true;
-        levelup();
-    }
-}
-
-// 🔹 MODIFIED: keyboard start
-document.addEventListener("keypress", startGame);
-
-// 🔹 ADDED: mobile tap start
-document.addEventListener("click", startGame);
+document.addEventListener("keypress",function(){
+    console.log("game started");
+    started= true;
+    levelup();
+});
 function btnFlash(btn){
     btn.classList.add("flash");
     setTimeout(function(){
@@ -41,7 +25,7 @@ function levelup(){
     userSeq=[];
     level++;
     h2.innerText=`Level ${level}`;
-    let randidx = Math.floor(Math.random()*4);
+    let randidx = Math.floor(Math.random()*3);
     let randcolor=btns[randidx];
     let randbtn=document.querySelector(`.${randcolor}`);
     gameSeq.push(randcolor);
@@ -54,23 +38,19 @@ function levelup(){
       }
        
        }
-   else {
-    let finalScore = level; // 🔹 ADDED
-
-    h2.innerHTML = `Game over! Your score was <b>${finalScore}</b><br>${isMobile() ? "Tap anywhere to restart" : "Press any key to restart"}`;
-    document.querySelector("body").style.backgroundColor="red";
-    setTimeout(function(){
-        document.querySelector("body").style.backgroundColor="white";
-    },150);
-    reset();
-}
-
+    else {
+        h2.innerHTML=`Game over!  Your score was <b>${level}</b><br> press any key to start`;
+        document.querySelector("body").style.backgroundColor="red";
+        setTimeout(function(){
+            document.querySelector("body").style.backgroundColor="white";
+        },150);
+        reset();
+    }
    
 }
  
 
 function btnpress(){
-    // e.stopPropagation();
     console.log(this);
     let btn=this;
     userFlash(btn)
