@@ -69,7 +69,7 @@ function levelup(){
 }
  
 
-function btnpress(){
+function btnpress(e){
     e.stopPropagation();
     console.log(this);
     let btn=this;
